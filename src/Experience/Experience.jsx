@@ -13,6 +13,7 @@ import { useRef } from "react";
 import { useCurveProgressStore } from "../store/useCurveProgressStore";
 import { useGSAP } from "@gsap/react";
 import { useExperienceStore } from "../store/useExperienceStore";
+import { useAIStore } from "../store/useAIStore";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 extend(THREE);
@@ -25,8 +26,15 @@ const Experience = () => {
     (state) => state.isExperienceReady,
   );
   const isInfoPanelOpen = useExperienceStore((state) => state.isInfoPanelOpen);
+  const setLenisInstance = useAIStore((state) => state.setLenisInstance);
 
   const [lenis, setLenis] = useState(null);
+
+  useEffect(() => {
+    const lenisInstance = lenis?.lenis;
+    if (!lenisInstance) return;
+    setLenisInstance(lenisInstance);
+  }, [lenis, setLenisInstance]);
 
   useEffect(() => {
     const lenisInstance = lenis?.lenis;

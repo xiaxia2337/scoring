@@ -4,65 +4,94 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import "./LoadingScreen.css";
 import { useExperienceStore } from "../../store/useExperienceStore";
+import { useAIStore } from "../../store/useAIStore";
+
+const COVER_BG = "/images/cover_papercraft.webp";
 
 const LoadingScreen = () => {
   const { progress, active } = useProgress();
   const [maxProgress, setMaxProgress] = useState(0);
+  const [coverIn, setCoverIn] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [gone, setGone] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   const setIsExperienceReady = useExperienceStore(
     (state) => state.setIsExperienceReady,
   );
-  const isSceneReady = useExperienceStore((state) => state.isSceneReady);
+  const enter = useAIStore((state) => state.enter);
 
+  const coverRef = useRef(null);
   const tlRef = useRef(null);
   const trRef = useRef(null);
   const blRef = useRef(null);
   const brRef = useRef(null);
-  const loadingRef = useRef(null);
+
+  /** 背景图提前解码，避免封面出现时闪一下白 */
+  useEffect(() => {
+    const img = new Image();
+    img.src = COVER_BG;
+  }, []);
 
   useEffect(() => {
     if (active && progress === 100) return;
     setMaxProgress((prev) => (progress > prev ? progress : prev));
   }, [progress, active]);
 
+  const isLoaded = maxProgress === 100;
+
+  /** 资源加载完成后，封面纸片从下方升起，盖住四色象限 */
+  useEffect(() => {
+    if (!isLoaded || revealed) return;
+    const t = setTimeout(() => setCoverIn(true), 260);
+    return () => clearTimeout(t);
+  }, [isLoaded, revealed]);
+
   useGSAP(() => {
     if (!revealed) return;
 
     setIsExperienceReady(true);
+    // 进入后才允许对话面板出现
+    setTimeout(() => enter(), 900);
+
+    const delay = 0.32;
 
     gsap.to(tlRef.current, {
       top: "-100%",
       left: "-100%",
       duration: 1,
+      delay,
       ease: "power2.inOut",
     });
     gsap.to(trRef.current, {
       top: "-100%",
       right: "-100%",
       duration: 1,
+      delay,
       ease: "power2.inOut",
     });
     gsap.to(blRef.current, {
       bottom: "-100%",
       left: "-100%",
       duration: 1,
+      delay,
       ease: "power2.inOut",
     });
     gsap.to(brRef.current, {
       bottom: "-100%",
       right: "-100%",
       duration: 1,
+      delay,
       ease: "power2.inOut",
-      onComplete: () => {
-        setGone(true);
-      },
+      onComplete: () => setGone(true),
     });
   }, [revealed]);
 
-  const isLoaded = maxProgress === 100;
+  /** 兜底：动画被打断时也要把遮罩摘掉，避免封面卡在屏幕上 */
+  useEffect(() => {
+    if (!revealed) return;
+    const t = setTimeout(() => setGone(true), 2600);
+    return () => clearTimeout(t);
+  }, [revealed]);
 
   if (gone) return null;
 
@@ -74,9 +103,10 @@ const LoadingScreen = () => {
         <div ref={blRef} className="quadrant quadrant--bl" />
         <div ref={brRef} className="quadrant quadrant--br" />
 
-        {!revealed && (
+        {/* ---------- 加载进度（封面出现前） ---------- */}
+        {!coverIn && (
           <>
-            <div ref={loadingRef} className="loading-bar-container">
+            <div className="loading-bar-container">
               <div
                 className="loading-bar-fill"
                 style={{ width: `${maxProgress}%` }}
@@ -86,116 +116,77 @@ const LoadingScreen = () => {
                 style={{
                   left: `${maxProgress}%`,
                   transform: "translate(-65px, -50%)",
-                  backgroundImage: `url("/images/${isHovered ? "head_smile" : "head"}.webp")`,
+                  backgroundImage: 'url("/images/head_male.webp")',
                 }}
               />
             </div>
-            <h1 className="title">文小姐与夏先生的回忆世界</h1>
-
-            {/* Lol don't do this this is cringe */}
-            <div
-              style={{
-                backgroundImage: 'url("/images/head_smile.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-
-            <div
-              style={{
-                backgroundImage: 'url("/images/head.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-            <div
-              style={{
-                backgroundImage: 'url("/images/red.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-            <div
-              style={{
-                backgroundImage: 'url("/images/blue.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-            <div
-              style={{
-                backgroundImage: 'url("/images/green.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-            <div
-              style={{
-                backgroundImage: 'url("/images/orange.webp")',
-                width: 0,
-                height: 0,
-                visibility: "hidden",
-                position: "absolute",
-              }}
-            />
-
-            <a
-              href="https://github.com/andrewwoan/aimee-weis-papercraft-world"
-              className="credits-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                position: "absolute",
-                left: "50%",
-                bottom: "15%",
-                transform: "translate(-50%, -50%)",
-                fontSize: "14px",
-                color: "rgb(233, 233, 233)",
-                textDecoration: "underline",
-              }}
-            >
-              查看完整的致谢列表！
-            </a>
-
-            <div
-              className="instructions"
-              style={{
-                position: "absolute",
-                left: "50%",
-                bottom: "250px",
-                width: "100%",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                transform: "translate(-50%, -50%)",
-                fontSize: "16px",
-                color: "rgb(233, 233, 233)",
-              }}
-            >
-              ~ 滑动/滚动来导航 ~
+            <h1 className="title">小夏的纸艺世界</h1>
+            <div className="loading-hint">
+              {maxProgress < 100
+                ? `正在铺纸… ${Math.floor(maxProgress)}%`
+                : "准备就绪"}
             </div>
           </>
         )}
 
-        {isLoaded && !revealed && (
-          <button
-            className="enter-button"
-            onClick={() => setRevealed(true)}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+        {/* ---------- 封面 ---------- */}
+        {coverIn && (
+          <div
+            ref={coverRef}
+            className={`cover ${revealed ? "is-leaving" : ""}`}
+            style={{ backgroundImage: `url("${COVER_BG}")` }}
           >
-            进入！
-          </button>
+            <div className="cover-veil" />
+
+            <div className="cover-inner">
+              <div className="cover-avatar-wrap">
+                <div className="cover-avatar-ring">
+                  <img
+                    className="cover-avatar"
+                    src="/images/head_male.webp"
+                    alt="小夏"
+                  />
+                </div>
+                <span className="cover-avatar-tag">小夏 · 数字人</span>
+              </div>
+
+              <div className="cover-text">
+                <span className="cover-eyebrow">
+                  DIGITAL PORTFOLIO · 2023 — 2026
+                </span>
+                <h1 className="cover-title">
+                  小夏的<span className="cover-title-accent">纸艺世界</span>
+                </h1>
+                <p className="cover-sub">对话式 3D 作品集</p>
+                <p className="cover-desc">
+                  四段数字化建设履历，以四季为轴铺开。
+                  <br />
+                  可直接提问，或让小夏带你逐段查看。
+                </p>
+
+                <div className="cover-actions">
+                  {isLoaded ? (
+                    <button
+                      className="cover-enter"
+                      onClick={() => setRevealed(true)}
+                    >
+                      进入作品集
+                      <span className="cover-enter-arrow">→</span>
+                    </button>
+                  ) : (
+                    <div className="cover-loading">
+                      <span className="cover-loading-bar">
+                        <i style={{ width: `${maxProgress}%` }} />
+                      </span>
+                      <span className="cover-loading-text">
+                        {Math.floor(maxProgress)}%
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
         )}
       </div>
 

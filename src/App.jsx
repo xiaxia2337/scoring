@@ -1,4 +1,4 @@
-import { useRef, useEffect } from "react";
+import { useEffect } from "react";
 import "./App.css";
 import Experience from "./Experience/Experience";
 import Border from "./components/Border/Border";
@@ -6,87 +6,20 @@ import ZoomSlider from "./components/ZoomSlider/ZoomSlider";
 import LoadingScreen from "./components/LoadingScreen/LoadingScreen";
 import InfoPanel from "./components/InfoPanel/InfoPanel";
 import InfoButton from "./components/Buttons/InfoButton/InfoButton";
+import AIAssistant from "./components/AIAssistant/AIAssistant";
 import { useExperienceStore } from "./store/useExperienceStore";
-import { useResponsiveStore } from "./store/useResponsiveStore";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 
 function App() {
   const isInfoPanelOpen = useExperienceStore((state) => state.isInfoPanelOpen);
-  const isMobile = useResponsiveStore((state) => state.isMobile);
-  const tlRef = useRef(null);
 
-  useGSAP(() => {
-    if (tlRef.current) {
-      tlRef.current.revert();
-      tlRef.current.kill();
-    }
-
-    const commonEase = { duration: 0.7, ease: "power3.inOut" };
-
-    tlRef.current = isMobile
-      ? gsap
-          .timeline({ paused: true })
-          .to("#canvas-container", {
-            scale: 0.4,
-            borderRadius: "32px",
-            transformOrigin: "center 160px",
-            ...commonEase,
-          })
-          .to(
-            ".full-page-border",
-            {
-              scale: 0.4,
-              borderRadius: "32px",
-              transformOrigin: "center 160px",
-              ...commonEase,
-            },
-            "<",
-          )
-          .to(
-            ".zoom-slider-wrapper",
-            {
-              opacity: 0,
-              pointerEvents: "none",
-              duration: 0.3,
-            },
-            "<",
-          )
-      : gsap
-          .timeline({ paused: true })
-          .to("#canvas-container", {
-            scale: 0.6,
-            borderRadius: "32px",
-            transformOrigin: "20px center",
-            ...commonEase,
-          })
-          .to(
-            ".full-page-border",
-            {
-              scale: 0.6,
-              borderRadius: "32px",
-              transformOrigin: "20px center",
-              ...commonEase,
-            },
-            "<",
-          )
-          .to(
-            ".zoom-slider-wrapper",
-            {
-              scale: 0.6,
-              opacity: 0,
-              pointerEvents: "none",
-              duration: 0.3,
-            },
-            "<",
-          );
-
-    if (isInfoPanelOpen) tlRef.current.progress(1);
-  }, [isMobile]);
-
+  /**
+   * 信息面板打开时，整个画布缩到左侧，给右侧文字让位。
+   * 用 body class + CSS 过渡实现：比 GSAP 操作 canvas 内联样式可靠，
+   * 不会被 R3F 的 style 同步冲掉。
+   */
   useEffect(() => {
-    if (!tlRef.current) return;
-    isInfoPanelOpen ? tlRef.current.play() : tlRef.current.reverse();
+    document.body.classList.toggle("info-open", isInfoPanelOpen);
+    return () => document.body.classList.remove("info-open");
   }, [isInfoPanelOpen]);
 
   return (
@@ -97,6 +30,7 @@ function App() {
       <ZoomSlider />
       <Border />
       <Experience />
+      <AIAssistant />
     </>
   );
 }

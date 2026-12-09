@@ -18,10 +18,10 @@ export default function Model(props) {
     "/models/Scene_2_Spring-transformed.glb",
   );
 
-  const texture_1 = useKTX2Texture("/textures/Scene_2_Spring_1.webp", {
+  const texture_1 = useKTX2Texture("/textures/Scene_2_Spring_1_cn.webp", {
     side: "double",
   });
-  const texture_2 = useKTX2Texture("/textures/Scene_2_Spring_2.webp", {
+  const texture_2 = useKTX2Texture("/textures/Scene_2_Spring_2_cn.webp", {
     side: "double",
   });
   const texture_3 = useKTX2Texture("/textures/Scene_2_Spring_3.webp", {

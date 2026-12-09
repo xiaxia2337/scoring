@@ -3,3 +3,51 @@ canvas {
   width: 100%;
   touch-action: none;
 }
+
+/* ---------- 信息面板打开时：画布缩到左侧 ---------- */
+#canvas-container,
+.full-page-border {
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0.05, 0.36, 1),
+    border-radius 0.7s cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.zoom-slider-wrapper {
+  transition: opacity 0.3s ease;
+}
+
+body.info-open #canvas-container {
+  transform: scale(0.55) !important;
+  transform-origin: 0 center !important;
+  border-radius: 32px;
+}
+
+body.info-open .full-page-border {
+  transform: scale(0.55);
+  transform-origin: 0 center;
+  border-radius: 32px;
+}
+
+body.info-open .zoom-slider-wrapper {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 764px) {
+  body.info-open #canvas-container {
+    transform: scale(0.42) !important;
+    transform-origin: center 160px !important;
+  }
+
+  body.info-open .full-page-border {
+    transform: scale(0.42);
+    transform-origin: center 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #canvas-container,
+  .full-page-border {
+    transition: none;
+  }
+}

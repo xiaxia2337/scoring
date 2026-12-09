@@ -1,6 +1,7 @@
 import React from "react";
 import "./InfoPanel.css";
 import { useCurveProgressStore } from "../../store/useCurveProgressStore";
+import { useAIStore } from "../../store/useAIStore";
 
 const progressMoveRanges = {
   winter: { start: 0, end: 0.235 },
@@ -16,6 +17,13 @@ const seasonImages = {
   fall: "/images/red.webp",
 };
 
+const seasonNames = {
+  winter: "2023 · 冬",
+  spring: "2024 · 春",
+  summer: "2025 · 夏",
+  fall: "2026 · 秋",
+};
+
 const getSeason = (scrollProgress) => {
   for (const [season, range] of Object.entries(progressMoveRanges)) {
     if (scrollProgress >= range.start && scrollProgress <= range.end) {
@@ -27,7 +35,11 @@ const getSeason = (scrollProgress) => {
 
 const InfoPanel = () => {
   const scrollProgress = useCurveProgressStore((state) => state.scrollProgress);
+  const hasEntered = useAIStore((state) => state.hasEntered);
   const season = getSeason(scrollProgress);
+
+  // 封面阶段不渲染，避免压在封面上
+  if (!hasEntered) return null;
 
   return (
     <div
@@ -36,48 +48,38 @@ const InfoPanel = () => {
     >
       <div className="info-box">
         <div className="info-box-content">
-          <div className="info-box-title">致谢：</div>
+          <span className="info-eyebrow">ABOUT · {seasonNames[season]}</span>
+          <h2 className="info-box-title">关于这个作品集</h2>
 
           <p className="info-intro">
-            本网站是为 Codrops 文章和{" "}
-            <a
-              href="https://www.youtube.com/watch?v=AD01pTr3gvw&feature=youtu.be"
-              target="_blank"
-              rel="noreferrer"
-            >
-              YouTube 教程
-            </a>
-            制作的！为保护隐私，姓名和细节已匿名化。在{" "}
-            <a
-              href="https://github.com/andrewwoan/aimee-weis-papercraft-world"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-            上查看完整的致谢列表、代码和 Blender 文件！如有任何问题或只是想打个招呼，欢迎联系我！
+            这是一份以四季为轴的交互式履历。2023 年冬到 2026
+            年秋，每一季对应一段数字化建设经历——从系统运维、需求承接，到权限治理与流程重构。
           </p>
 
+          <p className="info-intro">
+            右下角是小夏。可以直接向她提问，她会一边回答，一边把镜头带到对应的时间段；也可以点击上方的季节节点，或场景里的纸星星，查看具体项目。
+          </p>
+
+          <div className="info-divider" />
+
           <ul className="info-list">
-            {/* <li>
-              UI Design inspired by
-              <a
-                href="https://github.com/wehwayne2/lucys-bedroom-interface"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Xianyao Wei
-              </a>
-              .
+            <li>
+              <span className="info-list-key">场景</span>
+              Blender 建模 + Three.js 实时渲染，相机沿曲线随滚动推进
             </li>
             <li>
-              3D curve system inspired by{" "}
-              <a href="https://github.com" target="_blank" rel="noreferrer">
-                this open source repo
-              </a>
-              .
-            </li> */}
+              <span className="info-list-key">对话</span>
+              大模型流式生成，输出结构化指令驱动镜头与讲解
+            </li>
+            <li>
+              <span className="info-list-key">边界</span>
+              只讲已有经历，不确定的内容会明确说"记不清"，不做推测性补充
+            </li>
           </ul>
+
+          <p className="info-note">
+            建议使用桌面端浏览，体验更完整。
+          </p>
         </div>
       </div>
     </div>

@@ -15,10 +15,10 @@ export default function Model(props) {
     "/models/Scene_3_Summer-transformed.glb",
   );
 
-  const texture_1 = useKTX2Texture("/textures/Scene_3_Summer_1.webp");
-  const texture_2 = useKTX2Texture("/textures/Scene_3_Summer_2.webp");
-  const texture_3 = useKTX2Texture("/textures/Scene_3_Summer_3.webp");
-  const texture_4 = useKTX2Texture("/textures/Scene_3_Summer_4.webp");
+  const texture_1 = useKTX2Texture("/textures/Scene_3_Summer_1_cn.webp");
+  const texture_2 = useKTX2Texture("/textures/Scene_3_Summer_2_cn.webp");
+  const texture_3 = useKTX2Texture("/textures/Scene_3_Summer_3_cn.webp");
+  const texture_4 = useKTX2Texture("/textures/Scene_3_Summer_4_cn.webp");
 
   const starbucksSignRef = useRef();
   const blenderSignRef = useRef();

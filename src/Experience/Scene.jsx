@@ -6,7 +6,8 @@ import Spring from "./models/Scene_2_Spring";
 import Summer from "./models/Scene_3_Summer";
 import Fall from "./models/Scene_4_Fall";
 import CustomCamera from "./components/CustomCamera";
-import OwnerPictures from "./components/OwnerPictures";
+import WallMural from "./components/WallMural";
+import SceneHotspots from "./components/SceneHotspots";
 import { useExperienceStore } from "../store/useExperienceStore";
 
 const SceneReadySentinel = () => {
@@ -27,7 +28,8 @@ const Scene = () => {
         <Spring />
         <Summer />
         <Fall />
-        <OwnerPictures />
+        <WallMural />
+        <SceneHotspots />
         <SceneReadySentinel />
       </Suspense>
     </>

@@ -15,8 +15,8 @@ export default function Model(props) {
     "/models/Scene_1_Winter-transformed.glb",
   );
 
-  const texture_1 = useKTX2Texture("/textures/Scene_1_Winter_1.webp", false);
-  const texture_2 = useKTX2Texture("/textures/Scene_1_Winter_2.webp", false);
+  const texture_1 = useKTX2Texture("/textures/Scene_1_Winter_1_cn.webp", false);
+  const texture_2 = useKTX2Texture("/textures/Scene_1_Winter_2_cn.webp", false);
   const texture_3 = useKTX2Texture("/textures/Scene_1_Winter_3.webp", false);
   const texture_4 = useKTX2Texture("/textures/Scene_1_Winter_4.webp", false);
 

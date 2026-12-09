@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 本地预览脚本与截图（不进仓库）
+.preview/
+preview_out/
+raw_assets/

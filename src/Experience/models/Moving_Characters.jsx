@@ -35,7 +35,7 @@ export default function Model(props) {
     "/models/Moving_Characters-transformed.glb",
   );
 
-  const texture_1 = useKTX2Texture("/textures/Moving_Characters_1.webp", {
+  const texture_1 = useKTX2Texture("/textures/Moving_Characters_1_boy2.webp", {
     side: "double",
   });
 
