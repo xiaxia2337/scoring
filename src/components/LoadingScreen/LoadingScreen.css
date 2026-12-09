@@ -286,6 +286,35 @@
   color: #6b5439;
 }
 
+/* 封面定位句：第一眼要读到"这个人能交付什么" */
+.cover-claim {
+  margin: 14px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  color: #2f2317;
+}
+
+/* 封面战绩条：四个数字，与信息面板口径一致 */
+.cover-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(74, 58, 40, 0.78);
+}
+
+.cover-kpis b {
+  margin-right: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #c1492a;
+}
+
 .cover-desc {
   margin: 14px 0 0;
   max-width: 30em;
@@ -424,6 +453,19 @@
   .cover-sub {
     font-size: 14px;
     letter-spacing: 3px;
+  }
+
+  .cover-claim {
+    font-size: 14px;
+  }
+
+  .cover-kpis {
+    gap: 4px 14px;
+    font-size: 11.5px;
+  }
+
+  .cover-kpis b {
+    font-size: 13.5px;
   }
 
   .cover-desc {

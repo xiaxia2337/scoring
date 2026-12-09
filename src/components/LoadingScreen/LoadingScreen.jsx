@@ -152,16 +152,32 @@ const LoadingScreen = () => {
 
               <div className="cover-text">
                 <span className="cover-eyebrow">
-                  DIGITAL PORTFOLIO · 2023 — 2026
+                  夏先生 · DIGITAL PORTFOLIO 2023 — 2026
                 </span>
                 <h1 className="cover-title">
-                  小夏的<span className="cover-title-accent">纸艺世界</span>
+                  数字化<span className="cover-title-accent">四年</span>
                 </h1>
-                <p className="cover-sub">对话式 3D 作品集</p>
+                <p className="cover-claim">
+                  把说不清的业务问题，做成可度量、可运维的系统。
+                </p>
+                <p className="cover-kpis">
+                  <span>
+                    <b>19,000+</b> 零件主数据
+                  </span>
+                  <span>
+                    <b>97.5%</b> 库存服务率
+                  </span>
+                  <span>
+                    <b>6 套</b> 系统运维
+                  </span>
+                  <span>
+                    <b>3 层</b> 指标体系
+                  </span>
+                </p>
                 <p className="cover-desc">
-                  四段数字化建设履历，以四季为轴铺开。
+                  四季对应四年：业务入场 → 系统运维 → 数据治理 → AI 与变革。
                   <br />
-                  可直接提问，或让小夏带你逐段查看。
+                  可以自己走，也可以让小夏带你看。
                 </p>
 
                 <div className="cover-actions">
