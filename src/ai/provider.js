@@ -91,17 +91,9 @@ function mockStream(text, onDelta, signal) {
 }
 
 /**
- * 发起对话
- * @param {Array<{role:string, content:string}>} messages
- * @param {(delta:string)=>void} onDelta
- * @param {AbortSignal} signal
+ * 真正走模型（流式）。失败直接抛错，由 chat() 决定要不要降级。
  */
-export async function chat(messages, onDelta, signal) {
-  if (isMockMode()) {
-    const last = messages[messages.length - 1]?.content || "";
-    return mockStream(buildMockReply(last), onDelta, signal);
-  }
-
+async function streamFromModel(messages, onDelta, signal) {
   const useProxy = Boolean(CONFIG.proxyUrl);
   const url = useProxy
     ? CONFIG.proxyUrl
@@ -158,5 +150,45 @@ export async function chat(messages, onDelta, signal) {
         /* 忽略不完整的分片 */
       }
     }
+  }
+}
+
+/**
+ * 发起对话
+ * ---------------------------------------------------------------
+ * 生产环境走 /api/chat 代理，Key 在 Vercel 环境变量里。
+ * 但服务端可能还没配 Key、或额度用尽、或函数冷启动失败——
+ * 访客不该看到「出了点问题」这种字眼，所以一旦代理不可用就退回本地剧本，
+ * 小夏照样能答（内容少一些，但不会崩）。
+ *
+ * @param {Array<{role:string, content:string}>} messages
+ * @param {(delta:string)=>void} onDelta
+ * @param {AbortSignal} signal
+ */
+export async function chat(messages, onDelta, signal) {
+  const last = messages[messages.length - 1]?.content || "";
+
+  if (isMockMode()) {
+    return mockStream(buildMockReply(last), onDelta, signal);
+  }
+
+  let emitted = 0;
+  try {
+    await streamFromModel(
+      messages,
+      (delta) => {
+        emitted += delta.length;
+        onDelta(delta);
+      },
+      signal,
+    );
+  } catch (err) {
+    if (err?.name === "AbortError") throw err;
+    // 已经吐了一半就别中途换台词
+    if (emitted > 0) return;
+    // 本地直连模式（自带 Key）保持报错，方便调试
+    if (CONFIG.apiKey) throw err;
+    console.warn("[小夏] 模型暂不可用，改用本地剧本：", err?.message);
+    await mockStream(buildMockReply(last), onDelta, signal);
   }
 }
