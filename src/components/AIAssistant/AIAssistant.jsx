@@ -330,7 +330,29 @@ const AIAssistant = () => {
           >
             <div className="ai-work-modal-year">{activeWork.year}</div>
             <div className="ai-work-modal-title">{activeWork.title}</div>
-            <div className="ai-work-modal-detail">{activeWork.detail}</div>
+
+            {activeWork.problem ? (
+              <div className="ai-work-modal-body">
+                <div className="ai-work-row">
+                  <span className="ai-work-row-key">当时的问题</span>
+                  <p className="ai-work-row-text">{activeWork.problem}</p>
+                </div>
+                <div className="ai-work-row">
+                  <span className="ai-work-row-key">做了什么</span>
+                  <p className="ai-work-row-text">{activeWork.action}</p>
+                </div>
+                <div className="ai-work-row ai-work-row--result">
+                  <span className="ai-work-row-key">结果</span>
+                  <p className="ai-work-row-text">{activeWork.result}</p>
+                </div>
+                <div className="ai-work-row ai-work-row--learn">
+                  <span className="ai-work-row-key">沉淀</span>
+                  <p className="ai-work-row-text">{activeWork.learn}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="ai-work-modal-detail">{activeWork.detail}</div>
+            )}
             <div className="ai-work-modal-tags">
               {activeWork.tags.map((t) => (
                 <span key={t} className="ai-work-tag">

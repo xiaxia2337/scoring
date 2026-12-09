@@ -359,7 +359,7 @@
 }
 
 .ai-work-modal-card {
-  width: min(400px, calc(100vw - 40px));
+  width: min(460px, calc(100vw - 40px));
   max-height: min(70vh, 520px);
   overflow-y: auto;
   background: rgba(255, 252, 245, 0.98);
@@ -389,6 +389,56 @@
   line-height: 1.75;
   color: #5a5245;
   margin-bottom: 14px;
+}
+
+/* 结构化详情：问题 → 动作 → 结果 → 沉淀 */
+.ai-work-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ai-work-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.ai-work-row-key {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+  color: #a0917a;
+}
+
+.ai-work-row-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #5a5245;
+}
+
+.ai-work-row--result .ai-work-row-key,
+.ai-work-row--result .ai-work-row-text {
+  color: #c04f30;
+}
+
+.ai-work-row--result .ai-work-row-text {
+  font-weight: 600;
+}
+
+.ai-work-row--learn {
+  margin-top: 2px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(58, 50, 38, 0.16);
+}
+
+.ai-work-row--learn .ai-work-row-text {
+  font-weight: 600;
+  color: #3a3226;
 }
 
 .ai-work-modal-tags {

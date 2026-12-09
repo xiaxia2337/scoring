@@ -88,6 +88,47 @@
   color: rgba(58, 44, 30, 0.86);
 }
 
+/* 一句话定位：整张卡里字重最高的一行正文 */
+.info-claim {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #2f2318;
+}
+
+/* KPI 四宫格：数字是简历的第一落点 */
+.info-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  width: 100%;
+  margin: 0 0 4px;
+}
+
+.info-kpis div {
+  padding-left: 10px;
+  border-left: 2px solid rgba(193, 73, 42, 0.45);
+}
+
+.info-kpis b {
+  display: block;
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #c1492a;
+}
+
+.info-kpis span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(58, 44, 30, 0.66);
+}
+
 .info-divider {
   width: 100%;
   height: 1px;

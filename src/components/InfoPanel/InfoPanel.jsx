@@ -48,37 +48,51 @@ const InfoPanel = () => {
     >
       <div className="info-box">
         <div className="info-box-content">
-          <span className="info-eyebrow">ABOUT · {seasonNames[season]}</span>
-          <h2 className="info-box-title">关于这个作品集</h2>
+          <span className="info-eyebrow">PORTFOLIO · {seasonNames[season]}</span>
+          <h2 className="info-box-title">夏先生 · 数字化推进</h2>
 
-          <p className="info-intro">
-            这是一份以四季为轴的交互式履历。2023 年冬到 2026
-            年秋，每一季对应一段数字化建设经历——从系统运维、需求承接，到权限治理与流程重构。
+          <p className="info-claim">
+            把说不清的业务问题，做成可度量、可运维的系统。
           </p>
 
-          <p className="info-intro">
-            右下角是小夏。可以直接向她提问，她会一边回答，一边把镜头带到对应的时间段；也可以点击上方的季节节点，或场景里的纸星星，查看具体项目。
-          </p>
+          <div className="info-kpis">
+            <div>
+              <b>19,000+</b>
+              <span>零件主数据统一入库</span>
+            </div>
+            <div>
+              <b>97.5%</b>
+              <span>库存服务率</span>
+            </div>
+            <div>
+              <b>6 套</b>
+              <span>系统运维矩阵</span>
+            </div>
+            <div>
+              <b>3 层</b>
+              <span>采用率／效率／价值</span>
+            </div>
+          </div>
 
           <div className="info-divider" />
 
           <ul className="info-list">
             <li>
-              <span className="info-list-key">场景</span>
-              Blender 建模 + Three.js 实时渲染，相机沿曲线随滚动推进
+              <span className="info-list-key">运维</span>
+              三套系统并行到六套系统矩阵，故障、需求、权限三条线全部台账化
             </li>
             <li>
-              <span className="info-list-key">对话</span>
-              大模型流式生成，输出结构化指令驱动镜头与讲解
+              <span className="info-list-key">数据</span>
+              从排队等报表，到 FINEBI／ABI 自助分析，指标一次定义、多处复用
             </li>
             <li>
-              <span className="info-list-key">边界</span>
-              只讲已有经历，不确定的内容会明确说"记不清"，不做推测性补充
+              <span className="info-list-key">AI</span>
+              没有前端基础也能端到端交付——这个 3D 站点就是自研产物
             </li>
           </ul>
 
           <p className="info-note">
-            建议使用桌面端浏览，体验更完整。
+            滚动看四季 · 点纸星星看项目 · 或直接问小夏
           </p>
         </div>
       </div>
