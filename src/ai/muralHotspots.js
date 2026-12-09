@@ -5,8 +5,8 @@ export const MURAL_HOTSPOTS = {
       "kind": "chapter",
       "index": null,
       "u": [
-        0.039,
-        0.214
+        0.036,
+        0.203
       ],
       "v": [
         0.15556,
@@ -55,8 +55,8 @@ export const MURAL_HOTSPOTS = {
       "kind": "chapter",
       "index": null,
       "u": [
-        0.039,
-        0.214
+        0.036,
+        0.203
       ],
       "v": [
         0.15556,
@@ -105,8 +105,8 @@ export const MURAL_HOTSPOTS = {
       "kind": "chapter",
       "index": null,
       "u": [
-        0.039,
-        0.214
+        0.036,
+        0.203
       ],
       "v": [
         0.15556,
@@ -155,8 +155,8 @@ export const MURAL_HOTSPOTS = {
       "kind": "chapter",
       "index": null,
       "u": [
-        0.039,
-        0.214
+        0.036,
+        0.203
       ],
       "v": [
         0.15556,
@@ -171,8 +171,8 @@ export const MURAL_HOTSPOTS = {
         0.473
       ],
       "v": [
-        0.52222,
-        0.83889
+        0.49306,
+        0.84722
       ]
     },
     {
@@ -183,8 +183,8 @@ export const MURAL_HOTSPOTS = {
         0.727
       ],
       "v": [
-        0.52222,
-        0.83889
+        0.49306,
+        0.84722
       ]
     },
     {
@@ -195,8 +195,8 @@ export const MURAL_HOTSPOTS = {
         0.981
       ],
       "v": [
-        0.52222,
-        0.83889
+        0.49306,
+        0.84722
       ]
     },
     {
@@ -207,7 +207,7 @@ export const MURAL_HOTSPOTS = {
         0.6
       ],
       "v": [
-        0.14167,
+        0.10417,
         0.45833
       ]
     },
@@ -219,7 +219,7 @@ export const MURAL_HOTSPOTS = {
         0.854
       ],
       "v": [
-        0.14167,
+        0.10417,
         0.45833
       ]
     }
